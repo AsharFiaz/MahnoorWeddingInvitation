@@ -50,7 +50,10 @@ export function icsFor(event, couple, { uidHost = 'mahnoor-shirza-wedding' } = {
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
     `UID:${event.id}-2026@${uidHost}`,
-    `DTSTAMP:${toUtcStamp('2026-11-01T00:00:00Z')}`,
+    /* Raised when the event changes (the dates moved on 17 December 2026),
+       so a calendar that already holds this UID takes the new version. */
+    'SEQUENCE:1',
+    `DTSTAMP:${toUtcStamp('2026-12-17T00:00:00Z')}`,
     `DTSTART:${toUtcStamp(event.start)}`,
     `DTEND:${toUtcStamp(event.end)}`,
     `SUMMARY:${icsEscape(eventSummary(event, couple))}`,

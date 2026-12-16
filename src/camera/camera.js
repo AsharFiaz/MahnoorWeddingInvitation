@@ -102,11 +102,11 @@ const MAX_DT = 1 / 30;
 /* The open book on the blanket plus a leaf standing at the gutter. */
 export const BOOK_CORNERS = [];
 for (const x of [-1.07, 1.07]) for (const z of [-0.68, 0.68]) BOOK_CORNERS.push(new THREE.Vector3(x, 0, z));
-/* A turning leaf stands about 1.0 tall at the gutter, but only for a moment;
-   framing the whole of it kept the resting book small for the entire
-   invitation. 0.62 keeps most of the leaf in shot and lets the book fill
-   the frame. */
-for (const z of [-0.66, 0.66]) BOOK_CORNERS.push(new THREE.Vector3(-0.08, 0.62, z));
+/* The turning leaf stands about 1.0 tall at the gutter. On desktop the
+   frame's width binds the fit, so this costs nothing there; on a landscape
+   phone the height binds, and less than 1.0 lets the leaf's top leave the
+   frame mid-turn. */
+for (const z of [-0.66, 0.66]) BOOK_CORNERS.push(new THREE.Vector3(-0.08, 1.0, z));
 /* Portrait frames the spread wider and accepts a tall back wall touching
    the top edge; fitting the full standing height there leaves the book a
    small tile in a sea of blanket. */
