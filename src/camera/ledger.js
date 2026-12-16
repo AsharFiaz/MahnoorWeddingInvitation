@@ -28,19 +28,19 @@ const ARC = 0.45;
 const CLOSED_DIR = new THREE.Vector3(0.55, 0.88, 1.00).normalize();
 const CLOSED_DIR_PORTRAIT = new THREE.Vector3(0.30, 1.25, 1.00).normalize();
 const CLOSED_LOOK = new THREE.Vector3(BOARD_W / 2, 0.03, 0.12);
-const CLOSED_FILL = 0.45;
-const CLOSED_FILL_PORTRAIT = 0.68;
+const CLOSED_FILL = 0.62;
+const CLOSED_FILL_PORTRAIT = 0.84;
 const TITLE_DIR = new THREE.Vector3(0.30, 1.02, 1.00).normalize();
-const TITLE_MARGIN = 0.94;
+const TITLE_MARGIN = 0.98;
 const CARD_CLEAR = 0.46;           // portrait: the lower band of the frame belongs to the HTML card
 const CHAPTER_CLEAR = 0.44;
-const CHAPTER_MARGIN = 0.90;
+const CHAPTER_MARGIN = 0.98;
 /* The establishing shot: lower and further out, looking a little past the
    book so the pavilion frame and the lawn fill the frame. */
 const WORLD_DIR = new THREE.Vector3(0.62, 0.52, 1.00).normalize();
 const WORLD_DIR_PORTRAIT = new THREE.Vector3(0.30, 0.62, 1.00).normalize();
 const WORLD_LOOK = new THREE.Vector3(0.1, 0.55, -0.5);
-const WORLD_MARGIN = 0.92;
+const WORLD_MARGIN = 0.98;
 const WORLD_CLEAR = 0.30;
 const LOG_MAX = 240;
 
@@ -58,11 +58,14 @@ for (const x of [-0.01, BOARD_W]) {
 /* The open book with pieces standing on its right page. */
 const CHAPTER_CORNERS = [];
 for (const x of [-1.07, 1.07]) for (const z of [-0.68, 0.68]) CHAPTER_CORNERS.push(new THREE.Vector3(x, 0, z));
-for (const x of [0.15, 0.95]) for (const z of [-0.5, 0.4]) CHAPTER_CORNERS.push(new THREE.Vector3(x, 0.95, z));
-const CHAPTER_CORNERS_PORTRAIT = CHAPTER_CORNERS.map((c) => (c.y > 0 ? new THREE.Vector3(c.x, 0.9, c.z) : c.clone()));
+/* the standing pieces are about 0.3 tall (the arch at 0.42 scale) */
+for (const x of [0.15, 0.95]) for (const z of [-0.5, 0.4]) CHAPTER_CORNERS.push(new THREE.Vector3(x, 0.4, z));
+const CHAPTER_CORNERS_PORTRAIT = CHAPTER_CORNERS.map((c) => (c.y > 0 ? new THREE.Vector3(c.x, 0.4, c.z) : c.clone()));
 /* The pavilion footprint around the dais. */
 const WORLD_CORNERS = [];
-for (const x of [-3.5, 3.5]) for (const z of [-2.7, 0.4]) for (const y of [0, 2.75]) WORLD_CORNERS.push(new THREE.Vector3(x, y, z));
+/* The opening shot frames the dais and the inner half of the pavilion; the
+   outer columns and the arch crown may leave the frame. */
+for (const x of [-2.2, 2.2]) for (const z of [-1.9, 0.6]) for (const y of [0, 1.7]) WORLD_CORNERS.push(new THREE.Vector3(x, y, z));
 
 /* ---- paths (duat, kept from the original) -------------------------------- */
 

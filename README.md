@@ -47,7 +47,7 @@ behaviour, where nothing plays until the button is pressed.
 
 | Switch | Effect |
 |---|---|
-| `?now=2026-12-26T19:00:00+05:00` | The countdown's idea of the present. Before the Mehndi it counts to the Mehndi; from the Mehndi start it counts to the Barat; from the Barat start it is hidden. |
+| `?now=2026-12-27T19:00:00+05:00` | The countdown's idea of the present. Before the Mehndi it counts to the Mehndi; from the Mehndi start it counts to the Barat; from the Barat start it is hidden. |
 | `?reduced=1` | Reduced motion: no cinematic, the book lies open with the summary on screen. |
 | `?static=1` | The plain invitation with no 3D (also shown automatically when WebGL2 is missing or the scene fails). |
 | `?t=<seconds>` | Render one frame of the cinematic at that time and hold it. |

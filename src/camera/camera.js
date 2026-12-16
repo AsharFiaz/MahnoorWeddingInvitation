@@ -54,12 +54,12 @@ export const DIR_PORTRAIT = new THREE.Vector3(0.08, 1.95, 1.00).normalize();
 export const FOV_LANDSCAPE = 38;
 export const FOV_PORTRAIT = 44;
 export const PORTRAIT_BELOW = 0.8;
-export const MARGIN = 0.92;
+export const MARGIN = 0.98;
 /* Landscape keeps two bands of the frame free of the book: the top, so the
    desk beyond it (the lamp, the bear) is in the shot, and the right, where
    the reading panel lives (ui.css sizes it with the same numbers). The rest
    poses fit the book into what is left and pan so it sits lower-left. */
-export const HEADROOM = 0.14;
+export const HEADROOM = 0.05;
 export const PANEL = { min: 300, share: 0.36, max: 440, gap: 16 };
 const GUTTER = { left: 0.04, foot: 0.05 };   // the book stays off the frame's left and bottom edges
 export const panelWidth = (w = vw()) => Math.min(PANEL.max, Math.max(PANEL.min, PANEL.share * w));
@@ -102,11 +102,15 @@ const MAX_DT = 1 / 30;
 /* The open book on the blanket plus a leaf standing at the gutter. */
 export const BOOK_CORNERS = [];
 for (const x of [-1.07, 1.07]) for (const z of [-0.68, 0.68]) BOOK_CORNERS.push(new THREE.Vector3(x, 0, z));
-for (const z of [-0.66, 0.66]) BOOK_CORNERS.push(new THREE.Vector3(-0.08, 1.04, z));
+/* A turning leaf stands about 1.0 tall at the gutter, but only for a moment;
+   framing the whole of it kept the resting book small for the entire
+   invitation. 0.62 keeps most of the leaf in shot and lets the book fill
+   the frame. */
+for (const z of [-0.66, 0.66]) BOOK_CORNERS.push(new THREE.Vector3(-0.08, 0.62, z));
 /* Portrait frames the spread wider and accepts a tall back wall touching
    the top edge; fitting the full standing height there leaves the book a
    small tile in a sea of blanket. */
-export const BOOK_CORNERS_PORTRAIT = BOOK_CORNERS.map((c) => (c.y > 0 ? new THREE.Vector3(c.x, 0.55, c.z) : c.clone()));
+export const BOOK_CORNERS_PORTRAIT = BOOK_CORNERS.map((c) => (c.y > 0 ? new THREE.Vector3(c.x, 0.45, c.z) : c.clone()));
 
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
 const clamp01 = (v) => Math.min(1, Math.max(0, v));

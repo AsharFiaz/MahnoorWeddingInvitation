@@ -50,6 +50,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pill:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
 .pill-icon .label { display: inline-block; }
 .pill[hidden] { display: none; }
+.pill { white-space: nowrap; }
+.pill .short { display: none; }
+/* narrow phones: five controls must fit on one line */
+@media (max-width: 480px) {
+  .topbar { left: calc(10px + var(--safe-left)); right: calc(10px + var(--safe-right)); gap: 5px; }
+  .topbar-right { gap: 5px; }
+  .pill { padding: 8px 9px; font-size: 13px; min-height: 36px; }
+  .pill .long { display: none; }
+  .pill .short { display: inline; }
+}
 .pill[aria-pressed="true"] { background: var(--gold-deep); color: #fff8ea; border-color: var(--gold-deep); }
 
 /* ---- progress ----------------------------------------------------------- */

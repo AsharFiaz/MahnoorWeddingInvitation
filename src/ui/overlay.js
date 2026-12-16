@@ -16,9 +16,9 @@ const FADE_MS = 420;
 export function createOverlay(api, root) {
   root.innerHTML = `
     <div class="topbar">
-      <button type="button" class="pill pill-details" data-action="details">Event details</button>
+      <button type="button" class="pill pill-details" data-action="details"><span class="long">Event details</span><span class="short">Details</span></button>
       <div class="topbar-right">
-        <button type="button" class="pill pill-icon" data-action="next" title="Go to the next page now"><span class="label">Next page</span></button>
+        <button type="button" class="pill pill-icon" data-action="next" title="Go to the next page now"><span class="long">Next page</span><span class="short">Next</span></button>
         <button type="button" class="pill pill-icon" data-action="pause" aria-pressed="false" title="Pause"><span class="label">Pause</span></button>
         <button type="button" class="pill pill-icon" data-action="replay" title="Replay from the start"><span class="label">Replay</span></button>
         <button type="button" class="pill pill-icon pill-music" data-action="music" title="Music"><span class="label">Music</span></button>

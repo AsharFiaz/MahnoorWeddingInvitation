@@ -43,8 +43,8 @@ Music control appears only when that file is served.
 - Paste the URL into a WhatsApp chat with yourself to see the preview. The
   preview has not been verified from this machine; if the image is missing,
   check `VITE_SITE_URL` and that `/og-image.jpg` loads.
-- `https://your-site/?now=2026-12-26T19:00:00+05:00` should show the
-  countdown to the Barat; `?now=2026-12-27T19:00:00+05:00` should show no
+- `https://your-site/?now=2026-12-27T19:00:00+05:00` should show the
+  countdown to the Barat; `?now=2026-12-28T19:00:00+05:00` should show no
   countdown.
 
 ## Custom domain

@@ -5,7 +5,7 @@
  * disagree.
  */
 
-/* 2026-12-26T19:00:00+05:00 -> 20261226T140000Z */
+/* 2026-12-27T19:00:00+05:00 -> 20261227T140000Z */
 export function toUtcStamp(iso) {
   const d = new Date(iso);
   const p = (n) => String(n).padStart(2, '0');

@@ -45,8 +45,8 @@ export const WEDDING = {
       id: 'mehndi',
       name: 'Mehndi',
       accent: '#2f6b4a',
-      dayLabel: 'Saturday, 26 December 2026',
-      shortDayLabel: 'Saturday 26 December 2026',
+      dayLabel: 'Sunday, 27 December 2026',
+      shortDayLabel: 'Sunday 27 December 2026',
       timeLabel: '7:00 pm to 10:00 pm',
       dinner: '9:00 pm',
       rukhsati: null,
@@ -54,15 +54,15 @@ export const WEDDING = {
       mapsAddress: 'Missile Chowk, beside KRL Community Hall Marquee Zone, Service Road W, Islamabad Expressway',
       directions: 'https://maps.google.com/?cid=3485907793680232015',
       embed: 'https://maps.google.com/maps?cid=3485907793680232015&output=embed',
-      start: '2026-12-26T19:00:00+05:00',
-      end: '2026-12-26T22:00:00+05:00',
+      start: '2026-12-27T19:00:00+05:00',
+      end: '2026-12-27T22:00:00+05:00',
     },
     {
       id: 'barat',
       name: 'Barat',
       accent: '#9b1c31',
-      dayLabel: 'Sunday, 27 December 2026',
-      shortDayLabel: 'Sunday 27 December 2026',
+      dayLabel: 'Monday, 28 December 2026',
+      shortDayLabel: 'Monday 28 December 2026',
       timeLabel: '7:00 pm to 10:00 pm',
       dinner: '9:00 pm',
       rukhsati: '10:00 pm',
@@ -70,8 +70,8 @@ export const WEDDING = {
       mapsAddress: 'Plot 1, Islamabad Expressway, near Barqi PSO pump, Nawaz, Islamabad',
       directions: 'https://maps.google.com/?cid=2306735650288776135',
       embed: 'https://maps.google.com/maps?cid=2306735650288776135&output=embed',
-      start: '2026-12-27T19:00:00+05:00',
-      end: '2026-12-27T22:00:00+05:00',
+      start: '2026-12-28T19:00:00+05:00',
+      end: '2026-12-28T22:00:00+05:00',
     },
   ],
 
@@ -99,7 +99,7 @@ export const WEDDING = {
   },
 
   share: {
-    description: 'Wedding of Mahnoor Fiaz and Shirza Hashmi. Mehndi: Saturday, 26 December 2026. Barat: Sunday, 27 December 2026. Islamabad.',
+    description: 'Wedding of Mahnoor Fiaz and Shirza Hashmi. Mehndi: Sunday, 27 December 2026. Barat: Monday, 28 December 2026. Islamabad.',
     /* 'names' uses the names-in-gold image at /og-image.jpg; 'none' sends
        text only. */
     image: 'names',
