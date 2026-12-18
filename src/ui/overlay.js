@@ -116,7 +116,7 @@ export function createOverlay(api, root) {
     if (action === 'replay') { api.tour.replay(); setPaused(false); }
   });
 
-  createMusic(musicBtn);
+  api.music = createMusic(musicBtn);
 
   api.events.on('caption', ({ id }) => show(id));
   api.events.on('phase', ({ id }) => {

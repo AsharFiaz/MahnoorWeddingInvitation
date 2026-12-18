@@ -39,8 +39,11 @@ Two switches live there too:
 The MP3 is at `public/audio/until-i-found-you.mp3`; if it is removed the
 Music control disappears. With `music.autoplay` on (the default) the song
 starts by itself where the browser allows and otherwise at the guest's first
-tap anywhere on the page, since phones refuse sound before a touch. The
-top-right button turns it off and on. Set `autoplay: false` for the older
+tap anywhere on the page, since phones refuse sound before a touch. It plays
+only while the guest is on the invitation: it pauses when they switch tab or
+app, lock the phone, leave or close the page, or (on a computer) move to
+another window, and resumes when they return. The top-right button turns it
+off and on. Set `autoplay: false` for the older
 behaviour, where nothing plays until the button is pressed.
 
 ## URL switches (for checking)

@@ -1,11 +1,20 @@
-/* music.js — the supplied song, on by default, with one control to turn it
- * off. The control only appears when the MP3 is actually present.
+/* music.js — the supplied song: on by default, playing only while the guest
+ * is actually on the invitation, with one control to turn it off.
  *
- * Browsers do not let a page play sound before the guest has touched it, so
- * the song is started at once where that is allowed and otherwise at the
- * guest's first tap or key press anywhere on the page. Turning it off with
- * the button cancels that pending start. The invitation itself never waits
- * on any of this.
+ * Two things decide whether sound plays:
+ *   wantOn   the guest's choice. True by default (WEDDING.music.autoplay);
+ *            the top-right button flips it.
+ *   present  whether the guest is on the page right now. False while the tab
+ *            or app is in the background, the phone is locked, the page is
+ *            being left or closed, or (on a computer) another window has
+ *            focus. A tap inside the Google Map keeps focus within this page,
+ *            so it does not count as leaving.
+ * Sound plays only when both are true, and the button keeps showing the
+ * guest's choice while the page is merely away.
+ *
+ * Browsers refuse sound before the guest has touched the page, so where the
+ * first start is blocked it happens at the guest's first tap, click or key
+ * press anywhere on the invitation. The invitation never waits on any of it.
  */
 
 import { WEDDING } from '../config/wedding.js';
@@ -21,19 +30,28 @@ export async function probeMusic(src = WEDDING.music.src) {
   }
 }
 
+/* Is the guest on the page right now? */
+function isPresent() {
+  if (document.visibilityState === 'hidden') return false;
+  /* hasFocus() is also true while focus is inside the map's iframe */
+  if (typeof document.hasFocus === 'function' && !document.hasFocus()) return false;
+  return true;
+}
+
 export function createMusic(button, src = WEDDING.music.src, { autoplay = WEDDING.music.autoplay !== false } = {}) {
   let audio = null;
-  let on = false;
-  let wantOn = autoplay;        // what the guest wants; the browser may lag behind
-  let armed = false;            // a first-gesture start is waiting
+  let available = false;        // the file exists
+  let playing = false;          // sound is actually coming out
+  let wantOn = autoplay;        // the guest's choice
+  let present = isPresent();
+  let armed = false;            // waiting for a first gesture to unlock sound
   button.hidden = true;
-  button.title = `${WEDDING.music.title} by ${WEDDING.music.artist}`;
 
   function label() {
-    button.setAttribute('aria-pressed', on ? 'true' : 'false');
-    button.classList.toggle('is-on', on);
-    button.querySelector('.label').textContent = on ? 'Music on' : 'Music off';
-    button.title = on ? 'Turn the music off' : 'Turn the music on';
+    button.setAttribute('aria-pressed', wantOn ? 'true' : 'false');
+    button.classList.toggle('is-on', wantOn);
+    button.querySelector('.label').textContent = wantOn ? 'Music on' : 'Music off';
+    button.title = wantOn ? 'Turn the music off' : 'Turn the music on';
   }
 
   function ensure() {
@@ -45,29 +63,32 @@ export function createMusic(button, src = WEDDING.music.src, { autoplay = WEDDIN
     return audio;
   }
 
-  async function play() {
-    try {
-      await ensure().play();
-      on = true;
-    } catch (err) {
-      on = false;
+  /* Bring the sound in line with wantOn and present. */
+  async function sync() {
+    if (!available) return;
+    const should = wantOn && present;
+    if (should && !playing) {
+      try {
+        await ensure().play();
+        /* the guest may have left or turned it off while play() was pending */
+        if (!(wantOn && present)) { audio.pause(); playing = false; return; }
+        playing = true;
+        disarm();
+      } catch (err) {
+        playing = false;
+        arm();
+      }
+    } else if (!should && playing) {
+      audio.pause();
+      playing = false;
     }
-    label();
-    return on;
   }
 
-  function pause() {
-    if (audio) audio.pause();
-    on = false;
-    label();
-  }
-
-  /* The first gesture anywhere on the page starts the song, if the guest
-     has not turned it off in the meantime. */
-  const GESTURES = ['pointerdown', 'touchend', 'keydown'];
+  /* A first gesture anywhere unlocks sound where autoplay was refused. */
+  const GESTURES = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
   function onGesture() {
-    disarm();
-    if (wantOn && !on) play();
+    present = isPresent();
+    if (wantOn && present && !playing) sync();
   }
   function arm() {
     if (armed) return;
@@ -80,27 +101,51 @@ export function createMusic(button, src = WEDDING.music.src, { autoplay = WEDDIN
     for (const g of GESTURES) window.removeEventListener(g, onGesture, { capture: true });
   }
 
-  async function toggle() {
-    wantOn = !on;
-    if (wantOn) await play(); else { pause(); disarm(); }
+  /* ---- presence ---------------------------------------------------------- */
+
+  function leave() {
+    present = false;
+    sync();
+  }
+  function arrive() {
+    present = isPresent();
+    sync();
+  }
+  /* blur fires before focus settles (for example when moving into the map's
+     iframe), so check presence a moment later */
+  function blurCheck() {
+    setTimeout(() => { present = isPresent(); sync(); }, 0);
   }
 
-  button.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+  document.addEventListener('visibilitychange', () => (document.visibilityState === 'hidden' ? leave() : arrive()));
+  window.addEventListener('pagehide', leave);          // leaving, closing, or going back
+  window.addEventListener('pageshow', arrive);         // returning, including from the back-forward cache
+  window.addEventListener('blur', blurCheck);          // another window or app took focus
+  window.addEventListener('focus', arrive);
 
-  probeMusic(src).then(async (present) => {
-    button.hidden = !present;
-    if (!present) return;
+  /* ---- the button --------------------------------------------------------- */
+
+  button.addEventListener('click', (e) => {
+    e.stopPropagation();
+    wantOn = !wantOn;
+    present = isPresent();
     label();
-    if (!wantOn) return;
-    const started = await play();
-    if (!started) arm();
+    sync();
   });
 
-  document.addEventListener('visibilitychange', () => {
-    if (!audio) return;
-    if (document.hidden) { if (on) { audio.pause(); on = false; label(); } }
-    else if (wantOn && !on) play().then((ok) => { if (!ok) arm(); });
+  probeMusic(src).then((ok) => {
+    available = ok;
+    button.hidden = !ok;
+    if (!ok) return;
+    label();
+    present = isPresent();
+    sync();
   });
 
-  return { toggle, play, pause, get playing() { return on; } };
+  return {
+    get playing() { return playing; },
+    get wantOn() { return wantOn; },
+    get present() { return present; },
+    sync,
+  };
 }
